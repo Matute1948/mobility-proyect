@@ -1,70 +1,275 @@
-# ViajaYa
+# Git - Comandos Básicos para el Proyecto ViajaYa
 
-## Descripción
-
-**ViajaYa** es una aplicación móvil diseñada para facilitar la compra de boletos de autobuses interprovinciales en Ecuador. Su objetivo es centralizar en una sola plataforma la oferta de diferentes cooperativas de transporte, permitiendo a los usuarios consultar rutas, horarios y adquirir sus boletos de forma rápida y segura.
-
-La aplicación busca automatizar un proceso que tradicionalmente se realiza de manera presencial o mediante distintos canales de comunicación, ofreciendo una experiencia más cómoda tanto para los pasajeros como para las cooperativas afiliadas.
+Este documento contiene los comandos básicos de Git utilizados durante el desarrollo del proyecto **ViajaYa**.
 
 ---
 
-## Objetivo del Proyecto
+# 1. Clonar el repositorio
 
-Desarrollar una aplicación móvil que permita la compra de boletos de autobuses interprovinciales mediante la integración con diversas cooperativas de transporte, tales como:
+```bash
+git clone <URL_DEL_REPOSITORIO>
+```
 
-* Cooperativa Baños
-* Cooperativa Putumayo
-* Otras cooperativas afiliadas
+Ejemplo:
 
-El propósito es simplificar el proceso de compra, reducir tiempos de espera y ofrecer una plataforma moderna para la gestión de viajes.
+```bash
+git clone https://github.com/usuario/ViajaYa.git
+```
 
----
+Entrar al proyecto:
 
-## Prototipo
-
-En esta primera etapa, el proyecto fue desarrollado como un prototipo en **Scratch**, con el objetivo de definir el flujo de navegación y la interfaz de usuario antes de la implementación definitiva.
-
-Actualmente el prototipo se encuentra organizado en diferentes vistas o pantallas.
-
-### Pantallas iniciales
-
-1. Pantalla de presentación (Logo).
-2. Pantalla de inicio de sesión (Login).
-
-A partir de estas vistas se desarrolla el flujo principal de navegación de la aplicación.
+```bash
+cd ViajaYa
+```
 
 ---
 
-## Características principales
+# 2. Verificar el estado del proyecto
 
-* Inicio de sesión de usuarios.
-* Consulta de cooperativas disponibles.
-* Compra de boletos de transporte interprovincial.
-* Automatización del proceso de adquisición de pasajes.
-* Interfaz móvil sencilla e intuitiva.
+```bash
+git status
+```
 
----
-
-## Estado del Proyecto
-
-🚧 En desarrollo.
-
-Actualmente se encuentra en fase de prototipado y diseño del flujo de navegación mediante Scratch.
+Muestra los archivos modificados, nuevos o pendientes de confirmar.
 
 ---
 
-## Tecnologías utilizadas
+# 3. Obtener los últimos cambios
 
-* Scratch (Prototipo)
-* Git
-* GitHub
+```bash
+git pull origin main
+```
+
+Antes de comenzar a trabajar, siempre actualiza tu rama.
 
 ---
 
-## Próximas mejoras
+# 4. Crear una nueva rama
 
-* Completar el flujo de navegación de la aplicación.
-* Integrar todas las pantallas funcionales.
-* Incorporar la consulta de horarios y rutas.
-* Implementar el sistema de compra de boletos.
-* Integrar múltiples cooperativas de transporte.
+```bash
+git checkout -b nombre-rama
+```
+
+Ejemplo:
+
+```bash
+git checkout -b feature/login
+```
+
+---
+
+# 5. Cambiar de rama
+
+```bash
+git checkout main
+```
+
+o
+
+```bash
+git checkout feature/login
+```
+
+---
+
+# 6. Ver todas las ramas
+
+```bash
+git branch
+```
+
+Remotas:
+
+```bash
+git branch -r
+```
+
+Todas:
+
+```bash
+git branch -a
+```
+
+---
+
+# 7. Agregar archivos al área de preparación
+
+Agregar un archivo:
+
+```bash
+git add archivo
+```
+
+Agregar todos los archivos:
+
+```bash
+git add .
+```
+
+---
+
+# 8. Guardar cambios (Commit)
+
+```bash
+git commit -m "Descripción del cambio"
+```
+
+Ejemplo:
+
+```bash
+git commit -m "Se agrega la pantalla de login"
+```
+
+---
+
+# 9. Subir cambios al repositorio
+
+Primera vez que se sube una rama:
+
+```bash
+git push -u origin nombre-rama
+```
+
+Después:
+
+```bash
+git push
+```
+
+---
+
+# 10. Descargar cambios del repositorio
+
+```bash
+git pull
+```
+
+o
+
+```bash
+git pull origin main
+```
+
+---
+
+# 11. Ver el historial de commits
+
+```bash
+git log
+```
+
+Versión resumida:
+
+```bash
+git log --oneline
+```
+
+---
+
+# 12. Ver diferencias entre archivos
+
+```bash
+git diff
+```
+
+---
+
+# 13. Eliminar una rama local
+
+```bash
+git branch -d nombre-rama
+```
+
+---
+
+# 14. Eliminar una rama remota
+
+```bash
+git push origin --delete nombre-rama
+```
+
+---
+
+# 15. Restaurar un archivo
+
+Descartar cambios:
+
+```bash
+git restore archivo
+```
+
+Descartar todos los cambios:
+
+```bash
+git restore .
+```
+
+---
+
+# 16. Ver el repositorio remoto
+
+```bash
+git remote -v
+```
+
+---
+
+# Flujo de trabajo recomendado
+
+Actualizar el proyecto:
+
+```bash
+git pull origin main
+```
+
+Crear una rama:
+
+```bash
+git checkout -b feature/nueva-funcionalidad
+```
+
+Realizar cambios.
+
+Agregar archivos:
+
+```bash
+git add .
+```
+
+Guardar cambios:
+
+```bash
+git commit -m "Descripción del cambio"
+```
+
+Subir la rama:
+
+```bash
+git push -u origin feature/nueva-funcionalidad
+```
+
+Crear un Pull Request hacia la rama `main`.
+
+---
+
+# Convención de nombres para ramas
+
+* `feature/login`
+* `feature/registro`
+* `feature/compra-boletos`
+* `feature/pagos`
+* `fix/error-login`
+* `fix/menu`
+* `docs/readme`
+* `docs/documentacion`
+* `refactor/menu-principal`
+
+---
+
+# Buenas prácticas
+
+* Realizar un `git pull` antes de comenzar a trabajar.
+* Trabajar siempre en una rama distinta de `main`.
+* Escribir mensajes de commit claros y descriptivos.
+* Realizar commits pequeños y frecuentes.
+* Verificar que el proyecto funcione antes de subir cambios.
